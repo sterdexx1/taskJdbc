@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/api/books")
 public class ControllerApp {
 
     private final BookService bookService;
@@ -20,29 +21,29 @@ public class ControllerApp {
         this.bookService = bookService;
     }
 
-    @GetMapping("/books")
+    @GetMapping
     public ResponseEntity<List<Book>> getAllBooks(){
         return new ResponseEntity<>(bookService.getAllBooks(), HttpStatus.OK);
     }
 
-    @GetMapping("/books/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Optional<Book>> getBookById(@PathVariable Integer id){
         return new ResponseEntity<>(bookService.getBookById(id), HttpStatus.OK);
     }
 
-    @PostMapping("/books")
+    @PostMapping
     public ResponseEntity<String> addNewBook(@RequestBody Book book){
         bookService.addNewBook(book);
         return new ResponseEntity<>("New book added",HttpStatus.OK);
     }
 
-    @DeleteMapping("/books/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteBook(@PathVariable Integer id){
         bookService.deleteBook(id);
         return new ResponseEntity<>("Book is deleted",HttpStatus.OK);
     }
 
-    @PutMapping("/books")
+    @PutMapping
     public ResponseEntity<String> updateBook(@RequestBody Book book){
         bookService.updateBook(book);
         return new ResponseEntity<>("Book is updated",HttpStatus.OK);
